@@ -38,13 +38,13 @@ if (isset($_GET['Bank']) && isset($_GET['Acc'])) {
                     echo "<center><img src='https://chart.googleapis.com/chart?cht=qr&chs=".$Pixel."x".$Pixel."&chl=".$QString."' /></center>";
                 } else {
                     //預設像素為400x400
-                    echo "<center><img src='https://chart.googleapis.com/chart?cht=qr&chs=400x400&chl=".$QString."' /></center>";
+                    echo "<center><img src='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=".$QString."' /></center>";
                 }
             } else {
             //資料檢核完成，回傳JSON String
                 echo '{"Success":"1", "String":"';
                 echo urldecode($QString);
-                echo '", "QR":"https://chart.googleapis.com/chart?cht=qr&chs=400x400&chl=';
+                echo '", "QR":"https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=';
                 echo $QString;
                 echo '"}';
             }
