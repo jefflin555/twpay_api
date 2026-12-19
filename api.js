@@ -37,14 +37,14 @@ function api() {
                     let Pixel = searchParams.get('Redir');
                     //Google API產生的QR Code像素大小須介於99~547之間
                     if (!isNaN(Pixel) && Pixel >= 99 && Pixel <= 547) {
-                        str = `<center><img src='https://chart.googleapis.com/chart?cht=qr&chs=${Pixel}x${Pixel}&chl=${QString}' /></center>`;
+                        str = `<center><img src='https://api.qrserver.com/v1/create-qr-code/?size=${Pixel}x${Pixel}&data=${QString}' /></center>`;
                     } else {
                         //預設像素為400x400
-                        str = `<center><img src='https://chart.googleapis.com/chart?cht=qr&chs=400x400&chl=${QString}' /></center>`;
+                        str = `<center><img src='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${QString}' /></center>`;
                     }
                 } else {
                     //資料檢核完成，回傳JSON String
-                    str = `{"Success":"1", "String":"${decodeURI(QString)}", "QR":"https://chart.googleapis.com/chart?cht=qr&chs=400x400&chl=${QString}"}`;
+                    str = `{"Success":"1", "String":"${decodeURI(QString)}", "QR":"https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${QString}"}`;
                 }
             } else {
                 //回傳帳號不合法訊息
