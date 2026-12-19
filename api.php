@@ -35,7 +35,7 @@ if (isset($_GET['Bank']) && isset($_GET['Acc'])) {
                 $Pixel = $_GET['Redir'];
                 //Google API產生的QR Code像素大小須介於99~547之間
                 if (!is_nan($Pixel) && $Pixel >= 99 && $Pixel <= 547) {
-                    echo "<center><img src='https://chart.googleapis.com/chart?cht=qr&chs=".$Pixel."x".$Pixel."&chl=".$QString."' /></center>";
+                    echo "<center><img src='https://api.qrserver.com/v1/create-qr-code/?size=".$Pixel."x".$Pixel."&data=".$QString."' /></center>";
                 } else {
                     //預設像素為400x400
                     echo "<center><img src='https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=".$QString."' /></center>";
